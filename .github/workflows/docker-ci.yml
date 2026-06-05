@@ -1,6 +1,5 @@
 name: Docker CI
 
-# On dit à GitHub de se lancer à chaque fois qu'on fait un "git push" sur main
 on:
   push:
     branches: [ "main" ]
@@ -10,18 +9,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # 1. GitHub télécharge ton code sur ses serveurs temporaires
     - name: Connexion au dépôt
       uses: actions/checkout@v4
 
-    # 2. GitHub configure Docker sur son serveur
     - name: Configuration de Docker Buildx
       uses: docker/setup-buildx-action@v3
 
-    # 3. GitHub lance le "docker build" pour vérifier que ton Dockerfile fonctionne toujours
     - name: Build de l'image Docker
       uses: docker/build-push-action@v5
       with:
         context: .
         file: ./Dockerfile
-        push: false # On l'enregistre juste sur le serveur de GitHub pour tester
+        push: false
